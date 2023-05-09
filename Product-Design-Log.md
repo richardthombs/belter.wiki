@@ -4,6 +4,27 @@ A multi-player asteroid game built to explore the technical challenges of a dyna
 ## 1 - Graphics and fidelity are secondary to the technology
 This is intended to be a learning exercise, not a polished game. It is OK to look rubbish, to have a poor user interface and be generally crappy so long as the game demonstrates the necessary ability to scale.
 
+
+# Roadmap
+
+```mermaid
+graph LR;
+    A[Asteroid field T0];
+    B[Asteroid field T1];
+    C[Asteroid collision T0];
+    D[Player ship T0];
+    E[Ship controls T0];
+    F[Projectile weapons T0];
+    G[Shields T0];
+    A --> B;
+    A --> C;
+    C --> B;
+    C --> F;
+    D --> E;
+    E --> F;
+
+```
+
 # Milestones
 
 ## Asteroid field T0
@@ -24,9 +45,11 @@ This is intended to be a learning exercise, not a polished game. It is OK to loo
 - TODO: How to calculate the post-impact velocities of all asteroids?
 - TODO: Will collision detection have to be disabled for these rocks for a small amount of time to allow them a chance to separate?
 
-## Ship T0
+## Player ship T0
 - Ship created when player connects
 - Ship positioned randomly
+- Ship associated with player connection
+- Ship destroyed after a delay when player disconnects
 
 ## Ship controls T0
 - W & S for main engine and retros
@@ -48,23 +71,4 @@ This is intended to be a learning exercise, not a polished game. It is OK to loo
 - If shield threshold is exceeded, shield fails
 - Remaining kinetic energy damages ship
 
-# Roadmap
-
-```mermaid
-graph LR;
-    A[Asteroid field T0];
-    B[Asteroid field T1];
-    C[Asteroid collision T0];
-    D[Ship T0];
-    E[Ship controls T0];
-    F[Projectile weapons T0];
-    G[Shields T0];
-    A --> B;
-    A --> C;
-    C --> B;
-    C --> F;
-    D --> E;
-    E --> F;
-
-```
 
