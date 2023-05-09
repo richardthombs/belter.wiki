@@ -74,4 +74,15 @@ graph LR;
 - If shield threshold is exceeded, shield fails
 - Remaining kinetic energy damages ship
 
+## Ship customisation T0
+- Colour
+- Pick between a few ship types (fast, agile, low DPS, small shield vs slow lumbering, high DPS, large shield?)
 
+## Experience T0
+- Gain $ for each asteroid split or destroyed
+
+## Ship customisation T1
+- Spend XP on boosting ship stats
+- Main / Retro / Rotational thruster power
+- Bullet damage
+- Shield capacity
