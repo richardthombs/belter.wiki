@@ -57,7 +57,7 @@ graph LR;
 ## Ship controls T0
 - W & S for main engine and retros
 - A & D for rotational thrusters
-- No automatic deacceleration, must use thrusters
+- No automatic deacceleration, must use thrusters (rotational too?)
 - Main engine thrust > retro thrust > rotational thrust
 - Faster to use main engine to slow down, but you have to take into account the time it would take to rotate
 
@@ -77,12 +77,34 @@ graph LR;
 ## Ship customisation T0
 - Colour
 - Pick between a few ship types (fast, agile, low DPS, small shield vs slow lumbering, high DPS, large shield?)
-
-## Experience T0
-- Gain $ for each asteroid split or destroyed
+- Parameterise ship characteristics
+  - Main / Retro / Rotational thruster power
+  - Bullet damage
+  - Shield capacity
+  - Energy radiators
 
 ## Ship customisation T1
-- Spend XP on boosting ship stats
-- Main / Retro / Rotational thruster power
-- Bullet damage
-- Shield capacity
+- Earn credits for each asteroid split or destroyed
+- Spend credits on boosting ship stats
+  - Main / Retro / Rotational thruster power
+  - Bullet damage
+  - Shield capacity
+  - Energy radiators
+
+## Persistence T0
+- Asteroid field persisted
+  - Position & velocity
+  - Rotation & rotational speed
+  - Fracture energy
+- Player information not persisted
+
+## Persistence T1
+- Player information persisted
+  - Ship position & velocity
+  - Ship rotation & rotational speed
+  - Ship customisation
+  - Credit balance
+- Bullets persisted
+  - Position & velocity
+  - Damage
+  - Owner
