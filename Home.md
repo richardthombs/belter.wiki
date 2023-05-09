@@ -1,4 +1,4 @@
 Welcome to the belter wiki!
 
-- [Product Design Log](product-design-log)
-- [Architecture Decision Log](architecture-decision-log)
+- [Product Decision Log](product-design-log)
+- [Technical Decision Log](technical-decision-log)
