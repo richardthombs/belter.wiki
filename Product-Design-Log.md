@@ -79,6 +79,11 @@ graph LR;
   - Proxies keypresses and sends them to the appropriate game service
   - Proxies entity subscriptions between the game client and the state service
 
+## Player login
+- Some form of obtaining a user identity prior to launching the game client
+- In future this will allow the ship to be associated with the player and persisted across game sessions
+- For now it will be just a way of providing a unique identifier for each game server connection
+
 ## Player ship
 - Ship created when player connects
 - Ship positioned randomly
