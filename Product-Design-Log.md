@@ -12,25 +12,34 @@ This is intended to be a learning exercise, not a polished game. It is OK to loo
 
 ```mermaid
 graph LR;
-    A[Asteroid field T0];
-    B[Asteroid field T1];
-    C[Asteroid collision T0];
-    D[Player ship T0];
-    E[Ship controls T0];
-    F[Projectile weapons T0];
-    G[Shields T0];
-    A --> B;
+    A[Asteroid field];
+    C[Asteroid collision];
+    D[Player ship];
+    E[Ship controls];
+    F[Projectile weapons];
+    G[Shields];
+    H[Client streaming];
+    I1[Infrastructure V1]
+    I2[Infrastructure V2]
+    I1 --> A;
     A --> C;
-    C --> B;
     C --> F;
     D --> E;
     E --> F;
+    I1 --> H;
+    H --> I2;
 
 ```
 
 # Milestones
 
-## Asteroid field T0
+## Infrastructure V1
+- Single dedicated game server
+- All game clients connect to it
+- Dumb broadcast of all entities to all clients
+- Clients send keypresses to game server
+
+## Asteroid field
 - A field of asteroids of random shapes and sizes
 - Moving and rotating with a variety of speeds
 - Game server updates positions and rotations
@@ -38,7 +47,7 @@ graph LR;
 - Game client renders asteroids at the specified locations and rotations
 - No collision detection
 
-## Asteroid collision T0
+## Asteroid collision
 - Collision between asteroids - collision detection based on the asteroids' radius (circles overlapping)
 - Asteroids below a certain threshold will be fully destroyed on impact
 - Size & density give mass
@@ -48,33 +57,55 @@ graph LR;
 - TODO: How to calculate the post-impact velocities of all asteroids?
 - TODO: Will collision detection have to be disabled for these rocks for a small amount of time to allow them a chance to separate?
 
-## Player ship T0
+## Client streaming
+- Game client subscribes to entity updates for a given volume of space
+- As player moves through space the game client updates the subscription
+- Server update contains entities within that volume only
+- Not technically a stream as each update is a full dump of the entities in the region rather than those which have changed since the last update
+
+## Infrastructure V2
+- The dedicated game server is broken apart into separate, networked components implemented as container instances
+- Game service
+  - Implements the game rules for a given volume of space (initially all space as there will only be 1 instance)
+  - As entity state is updated, sends those updates to the State service
+  - Subscribes to updates for the volume of space it is responsible for (plus some overlap so collision detection works at the edges?)
+  - THINK: This would mean a constant stream of updates between GS and SS even though the GS technically knows everything about the entities already
+- State service
+  - Receives updates from game servers
+  - Responsible for tracking entity subscriptions and sending updates as appropriate
+  - Ultimately will be responsible for persisting data, but not at T0
+- Proxy service
+  - Responsible for communicating with game clients
+  - Proxies keypresses and sends them to the appropriate game service
+  - Proxies entity subscriptions between the game client and the state service
+
+## Player ship
 - Ship created when player connects
 - Ship positioned randomly
 - Ship associated with player connection
 - Ship destroyed after a delay when player disconnects
 
-## Ship controls T0
+## Ship controls
 - W & S for main engine and retros
 - A & D for rotational thrusters
 - No automatic deacceleration, must use thrusters (rotational too?)
 - Main engine thrust > retro thrust > rotational thrust
 - Faster to use main engine to slow down, but you have to take into account the time it would take to rotate
 
-## Projectile weapons T0
+## Projectile weapons
 - Spacebar to fire
 - Bullets inherit velocity of ship
 - Bullet + Asteroid collision detection
 - Impacts build up some sort of "fracture energy" inside the asteroid
 - Once a fracture threshold has been reached, the asteroid will split into N pieces, each 1/Nth the size of the original
 
-## Shields T0
+## Shields
 - Shield can absorb a certain amount of kinetic energy
 - Energy must be radiated back to space over time
 - If shield threshold is exceeded, shield fails
 - Remaining kinetic energy damages ship
 
-## Ship customisation T0
+## Ship customisation V1
 - Colour
 - Pick between a few ship types (fast, agile, low DPS, small shield vs slow lumbering, high DPS, large shield?)
 - Parameterise ship characteristics
@@ -83,7 +114,7 @@ graph LR;
   - Shield capacity
   - Energy radiators
 
-## Ship customisation T1
+## Ship customisation V2
 - Earn credits for each asteroid split or destroyed
 - Spend credits on boosting ship stats
   - Main / Retro / Rotational thruster power
@@ -91,14 +122,14 @@ graph LR;
   - Shield capacity
   - Energy radiators
 
-## Persistence T0
+## Persistence V1
 - Asteroid field persisted
   - Position & velocity
   - Rotation & rotational speed
   - Fracture energy
 - Player information not persisted
 
-## Persistence T1
+## Persistence V2
 - Player information persisted
   - Ship position & velocity
   - Ship rotation & rotational speed
