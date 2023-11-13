@@ -54,6 +54,10 @@ graph LR;
 - Speed & mass give kinetic energy
 - KE determines how much mass will be vapourised, which in turn decreases the size of the asteroid
 - KE also increases the asteroid's "fracture energy" and when a threshold is reached, the rock will split into N pieces
+- KE increases the heat of the asteroid
+- The different components of the asteroid will have different melting temperatures
+- Gentle collision with a "soft" asteroid might cause the two bodies to merge
+- Heat is radiated slowly away
 - TODO: How to calculate the post-impact velocities of all asteroids?
 - TODO: Will collision detection have to be disabled for these rocks for a small amount of time to allow them a chance to separate?
 
