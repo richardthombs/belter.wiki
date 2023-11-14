@@ -12,20 +12,24 @@ This is intended to be a learning exercise, not a polished game. It is OK to loo
 
 ```mermaid
 graph LR;
-    A[Asteroid field];
-    C[Asteroid collision];
-    D[Player ship];
-    E[Ship controls];
-    F[Projectile weapons];
-    G[Shields];
+    A1[Asteroid field];
+    A3[Asteroid composition];
+    A2[Asteroid collisions];
+    S1[Player ship];
+    S2[Ship controls];
+    S3[Projectile weapons];
+    S4[Ship collisions]
+    S5[Shields];
     H[Client streaming];
     I1[Infrastructure V1]
     I2[Infrastructure V2]
-    I1 --> A;
-    A --> C;
-    C --> F;
-    D --> E;
-    E --> F;
+    I1 --> A1;
+    A1 --> A2;
+    A2 --> A3;
+    A2 --> F;
+    S1 --> S2;
+    S2 --> S3;
+    S4 --> S5
     I1 --> H;
     H --> I2;
 
@@ -54,12 +58,15 @@ graph LR;
 - Speed & mass give kinetic energy
 - KE determines how much mass will be vapourised, which in turn decreases the size of the asteroid
 - KE also increases the asteroid's "fracture energy" and when a threshold is reached, the rock will split into N pieces
-- KE increases the heat of the asteroid
-- The different components of the asteroid will have different melting temperatures
-- Gentle collision with a "soft" asteroid might cause the two bodies to merge
-- Heat is radiated slowly away
 - TODO: How to calculate the post-impact velocities of all asteroids?
 - TODO: Will collision detection have to be disabled for these rocks for a small amount of time to allow them a chance to separate?
+
+## Asteroid complex composition
+- Asteroids can be composed of multiple materials, specified by volume. Eg 100m3 of iron, 500m3 of water
+- Each material has its own density: mass = density x volume
+- Mass of asteroid is sum of the masses of each material
+- When two asteroids combine, the mass of their materials are added together
+- When an asteroid breaks apart the materials will be randomly distributed between the pieces, so there is a chance that you might get a 100% iron asteroid breaking off from a 50/50 iron/water mixed asteroid.
 
 ## Client streaming
 - Game client subscribes to entity updates for a given volume of space
@@ -107,6 +114,11 @@ graph LR;
 - Bullet + Asteroid collision detection
 - Impacts build up some sort of "fracture energy" inside the asteroid
 - Once a fracture threshold has been reached, the asteroid will split into N pieces, each 1/Nth the size of the original
+
+## Ship collisions
+- Colliding with asteroid
+- Colliding with projectile
+- Both kinetic energy based
 
 ## Shields
 - Shield can absorb a certain amount of kinetic energy
