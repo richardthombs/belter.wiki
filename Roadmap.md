@@ -110,6 +110,7 @@ graph LR;
 - Collision detection between two polygons
 - Is point inside polygon?
 
+---
 
 # Stretch goals
 
