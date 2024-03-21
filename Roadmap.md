@@ -7,8 +7,8 @@ graph LR;
     S3[Projectile weapons];
     S4[Ship collisions];
     S5[Shields];
-    I2[Client streaming];
     I1[Infrastructure V1];
+    I2[Infrastructure V2];
     I3[Infrastructure V3];
     I1 --> A1;
     A1 --> A2;
@@ -45,13 +45,13 @@ graph LR;
 - Dumb broadcast of all entities to all clients
 - Clients send keypresses to game server
 
-## I2 - Client streaming
+## I2 - Infrastructure V2
 - Game client subscribes to entity updates for a given volume of space
 - As player moves through space the game client updates the subscription
 - Server update contains entities within that volume only
 - Not technically a stream as each update is a full dump of the entities in the region rather than those which have changed since the last update
 
-## I3 - Infrastructure V2
+## I3 - Infrastructure V3
 - The dedicated game server is broken apart into separate, networked components implemented as container instances
 - Game service
   - Implements the game rules for a given volume of space (initially all space as there will only be 1 instance)
