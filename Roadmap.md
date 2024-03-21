@@ -2,7 +2,6 @@
 graph LR;
     A1[Asteroid field];
     A2[Asteroid collisions];
-    A3[Asteroid composition];
     S1[Player ship];
     S2[Ship controls];
     S3[Projectile weapons];
@@ -13,7 +12,6 @@ graph LR;
     I2[Infrastructure V2];
     I1 --> A1;
     A1 --> A2;
-    A2 --> A3;
     S1 --> S2;
     S2 --> S3;
     S4 --> S5;
@@ -40,13 +38,6 @@ graph LR;
 - KE also increases the asteroid's "fracture energy" and when a threshold is reached, the rock will split into N pieces
 - TODO: How to calculate the post-impact velocities of all asteroids?
 - TODO: Will collision detection have to be disabled for these rocks for a small amount of time to allow them a chance to separate?
-
-## A3 - Asteroid complex composition
-- Asteroids can be composed of multiple materials, specified by volume. Eg 100m3 of iron, 500m3 of water
-- Each material has its own density: mass = density x volume
-- Mass of asteroid is sum of the masses of each material
-- When two asteroids combine, the mass of their materials are added together
-- When an asteroid breaks apart the materials will be randomly distributed between the pieces, so there is a chance that you might get a 100% iron asteroid breaking off from a 50/50 iron/water mixed asteroid.
 
 ## Client streaming
 - Game client subscribes to entity updates for a given volume of space
@@ -116,7 +107,15 @@ graph LR;
 - Collision detection between two polygons
 - Is point inside polygon?
 
----
+# Dreams
+
+
+## Asteroid complex composition
+- Asteroids can be composed of multiple materials, specified by volume. Eg 100m3 of iron, 500m3 of water
+- Each material has its own density: mass = density x volume
+- Mass of asteroid is sum of the masses of each material
+- When two asteroids combine, the mass of their materials are added together
+- When an asteroid breaks apart the materials will be randomly distributed between the pieces, so there is a chance that you might get a 100% iron asteroid breaking off from a 50/50 iron/water mixed asteroid.
 
 ## Ship customisation V1
 - Colour
