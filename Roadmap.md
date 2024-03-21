@@ -19,7 +19,6 @@ graph LR;
     S4 --> S5;
     I1 --> H;
     H --> I2;
-
 ```
 
 # Milestones
@@ -112,6 +111,10 @@ graph LR;
 - Energy must be radiated back to space over time
 - If shield threshold is exceeded, shield fails
 - Remaining kinetic energy damages ship
+
+## P1 - Physics V1
+- Collision detection between two polygons
+- Is point inside polygon?
 
 ---
 
