@@ -5,18 +5,18 @@ graph LR;
     S1[Player ship];
     S2[Ship controls];
     S3[Projectile weapons];
-    S4[Ship collisions]
+    S4[Ship collisions];
     S5[Shields];
-    H[Client streaming];
+    I2[Client streaming];
     I1[Infrastructure V1];
-    I2[Infrastructure V2];
+    I3[Infrastructure V3];
     I1 --> A1;
     A1 --> A2;
     S1 --> S2;
     S2 --> S3;
     S4 --> S5;
-    I1 --> H;
-    H --> I2;
+    I1 --> I2;
+    I2 --> I3;
 ```
 
 # Milestones
@@ -39,19 +39,19 @@ graph LR;
 - TODO: How to calculate the post-impact velocities of all asteroids?
 - TODO: Will collision detection have to be disabled for these rocks for a small amount of time to allow them a chance to separate?
 
-## Client streaming
-- Game client subscribes to entity updates for a given volume of space
-- As player moves through space the game client updates the subscription
-- Server update contains entities within that volume only
-- Not technically a stream as each update is a full dump of the entities in the region rather than those which have changed since the last update
-
 ## I1 - Infrastructure V1
 - Single dedicated game server
 - All game clients connect to it
 - Dumb broadcast of all entities to all clients
 - Clients send keypresses to game server
 
-## I2 - Infrastructure V2
+## I2 - Client streaming
+- Game client subscribes to entity updates for a given volume of space
+- As player moves through space the game client updates the subscription
+- Server update contains entities within that volume only
+- Not technically a stream as each update is a full dump of the entities in the region rather than those which have changed since the last update
+
+## I3 - Infrastructure V2
 - The dedicated game server is broken apart into separate, networked components implemented as container instances
 - Game service
   - Implements the game rules for a given volume of space (initially all space as there will only be 1 instance)
