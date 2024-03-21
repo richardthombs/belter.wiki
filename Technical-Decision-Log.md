@@ -18,3 +18,18 @@
 
 # Tentative
 
+1. Game Service
+- Responsible for running the simulation within a given rectangle of the game world
+- Subscribes to an entity stream that is somewhat larger than the simulation rectangle so that large entities that overlap simulation boundaries have a change to interact with entities within the simulated area.
+
+1. Mesh Director
+- Subscribes to performance updates from Game Service instances
+- Uses something like a quad tree measuring simulation fps to decide when to split a node into four or to merge 4 child nodes pack into their parent.
+- Each leaf node in the quad tree would be a Game Service instance
+- Changing the number of leaves would cause a Kubernetes deployment scaling event
+- When a new Game Service instance comes online it will register its availability with the Mesh Director
+- The Mesh Director will assign each child simulation area to a fresh Game Service. Once all four have acknowledged, the Game Service running the parent node is signalled to terminate.
+- In the event of a scale-down, the Mesh Director assigns a vacant Game Service to the larger parent simulation area and once confirmation is received, signals the Game Services simulating the four child areas to shutdown.
+- Scaling events would be infrequent, perhaps no more frequent than every 15 minutes
+- The number of Kubernetes replicas would be a configurable percentage higher than the actual number of Game Services required in order to provide a buffer of hot stand-bys.
+- Horizontal scaling of Kubernetes nodes might occur during a scaling event
