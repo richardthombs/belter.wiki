@@ -18,11 +18,11 @@
 
 # Tentative
 
-1. Game Service
+## 1. Game Service
 - Responsible for running the simulation within a given rectangle of the game world
 - Subscribes to an entity stream that is somewhat larger than the simulation rectangle so that large entities that overlap simulation boundaries have a change to interact with entities within the simulated area.
 
-1. Mesh Director
+## 1. Mesh Director
 - Subscribes to performance updates from Game Service instances
 - Uses something like a quad tree measuring simulation fps to decide when to split a node into four or to merge 4 child nodes pack into their parent.
 - Each leaf node in the quad tree would be a Game Service instance
