@@ -21,8 +21,10 @@
 ## Game Service
 - Responsible for running the simulation within a given rectangle of the game world
 - Subscribes to an entity stream that is somewhat larger than the simulation rectangle so that large entities that overlap simulation boundaries have a change to interact with entities within the simulated area.
+- The state of a Game Service is ephemeral as it will be sending a constant stream of entity updates to the Persistence Service.
 
 ## Mesh Director
+The Mesh Director divides the game world into regions to be simulated by Game Service instances. It communicates with Kubernetes to scale-up and scale-down the availability of Game Services, always keeping a certain percentage in reserve. As a stretch goal it should monitor the health of instances and perform a suitable recovery action if an unhealthy service is detected.
 - Subscribes to performance updates from Game Service instances
 - Uses something like a quad tree measuring simulation fps to decide when to split a node into four or to merge 4 child nodes pack into their parent.
 - Each leaf node in the quad tree would be a Game Service instance
