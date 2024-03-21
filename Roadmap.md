@@ -107,8 +107,8 @@ graph LR;
 - Collision detection between two polygons
 - Is point inside polygon?
 
-# Dreams
 
+# Stretch goals
 
 ## Asteroid complex composition
 - Asteroids can be composed of multiple materials, specified by volume. Eg 100m3 of iron, 500m3 of water
