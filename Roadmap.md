@@ -82,20 +82,20 @@ graph LR;
 - In future this will allow the ship to be associated with the player and persisted across game sessions
 - For now it will be just a way of providing a unique identifier for each game server connection
 
-## P1 - Player ship
+## S1 - Player ship
 - Ship created when player connects
 - Ship positioned randomly
 - Ship associated with player connection
 - Ship destroyed after a delay when player disconnects
 
-## P2 - Ship controls
+## S2 - Ship controls
 - W & S for main engine and retros
 - A & D for rotational thrusters
 - No automatic deacceleration, must use thrusters (rotational too?)
 - Main engine thrust > retro thrust > rotational thrust
 - Faster to use main engine to slow down, but you have to take into account the time it would take to rotate
 
-## P3 - Projectile weapons
+## S3 - Projectile weapons
 - Spacebar to fire
 - Bullets inherit velocity of ship
 - Bullet + Asteroid collision detection
@@ -107,7 +107,7 @@ graph LR;
 - Colliding with projectile
 - Both kinetic energy based
 
-## P5 - Shields
+## S5 - Shields
 - Shield can absorb a certain amount of kinetic energy
 - Energy must be radiated back to space over time
 - If shield threshold is exceeded, shield fails
