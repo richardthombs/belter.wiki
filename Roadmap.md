@@ -3,21 +3,20 @@ graph LR;
     A1[Asteroid field];
     A2[Asteroid collisions];
     A3[Asteroid composition];
-    P1[Player ship];
-    P2[Ship controls];
-    P3[Projectile weapons];
-    P4[Ship collisions]
-    P5[Shields];
+    S1[Player ship];
+    S2[Ship controls];
+    S3[Projectile weapons];
+    S4[Ship collisions]
+    S5[Shields];
     H[Client streaming];
     I1[Infrastructure V1];
     I2[Infrastructure V2];
     I1 --> A1;
     A1 --> A2;
     A2 --> A3;
-    A2 --> F;
-    P1 --> P2;
-    P2 --> P3;
-    P4 --> P5
+    S1 --> S2;
+    S2 --> S3;
+    S4 --> S5
     I1 --> H;
     H --> I2;
 
