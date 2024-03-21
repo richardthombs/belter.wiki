@@ -16,7 +16,7 @@ graph LR;
     A2 --> A3;
     S1 --> S2;
     S2 --> S3;
-    S4 --> S5
+    S4 --> S5;
     I1 --> H;
     H --> I2;
 
@@ -102,7 +102,7 @@ graph LR;
 - Impacts build up some sort of "fracture energy" inside the asteroid
 - Once a fracture threshold has been reached, the asteroid will split into N pieces, each 1/Nth the size of the original
 
-## P4 - Ship collisions
+## S4 - Ship collisions
 - Colliding with asteroid
 - Colliding with projectile
 - Both kinetic energy based
