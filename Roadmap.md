@@ -1,5 +1,3 @@
-# Roadmap
-
 ```mermaid
 graph LR;
     A1[Asteroid field];
