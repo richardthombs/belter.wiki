@@ -5,3 +5,11 @@
 1. Game client now subscribes to a visible rectangle of space, meaning the game server can send a far smaller update to each game client. Size of an update has dropped from megabytes to a few Kb.
 1. Game client resubscribes after a disconnect, so if the game server has restarted it will be made aware of the client's subscription again.
 1. Some issues with recalculating the rectangle when the browser window resizes via the fullscreen button on macOS. Workaround: Refresh the page or drag the window to cause a resize.
+
+### Next
+- Refactor client and server to clean up code.
+- Investigate separating game state from game engine. A new state server would be created. Game server would subscribe to updates from the state server and tell the state server about entities it has updated itself. Optimisation would be for state server to not bother telling the game server about updates that the game server caused itself. When a game server starts up it would need a way to request updates for the entire area it is responsible for. After that the state server will send incremental updates only.
+- Upgrade client to pixijs 8 and webpack 5.
+
+### Later
+- Investigate separating game hub from game engine. Player keypresses would be sent to the game server containing the player's ship. Game client subscriptions could be handled by the state server.
