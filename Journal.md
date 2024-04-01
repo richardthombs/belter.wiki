@@ -1,3 +1,10 @@
+## 1-Apr-24
+
+### Changes
+1. Made subscription handling a little more robust. There is still at least one oddity where no matter how many times the browser is refreshed, the subscription request doesn't make it to the server. Logging shows the request leaving the browser, but the server never receives it. Hard to reproduce.
+1. Average FPS logging once per minute at the debug level.
+
+
 ## 31-Mar-24
 
 ### Changes
