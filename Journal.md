@@ -1,3 +1,9 @@
+## 31-Mar-24
+
+### Changes
+1. Extracted client-side subscription handling into a new SubscriptionService. Correctly handles connections breaking and reconnecting by re-subscribing. Correctly detects when subscription area has changed and sends a new subscription request to the game server.
+1. Only sends keypress information when key states have changed.
+
 
 ## 29-Mar-24
 
