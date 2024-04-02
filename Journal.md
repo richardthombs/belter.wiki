@@ -1,3 +1,9 @@
+## 2-Apr-24
+
+### Changes
+1. Upgraded to pixi.js 8.
+
+
 ## 1-Apr-24
 
 ### Changes
@@ -32,7 +38,7 @@
 ### Next
 - ~~Refactor client and server to clean up code.~~
 - Investigate separating game state from game engine. A new state server would be created. Game server would subscribe to updates from the state server and tell the state server about entities it has updated itself. Optimisation would be for state server to not bother telling the game server about updates that the game server caused itself. When a game server starts up it would need a way to request updates for the entire area it is responsible for. After that the state server will send incremental updates only.
-- Upgrade client to pixijs 8 and ~~webpack 5~~.
+-  ~~Upgrade client to pixijs 8 and webpack 5.~~
 
 ### Later
 - Investigate separating game hub from game engine. Player keypresses would be sent to the game server containing the player's ship. Game client subscriptions could be handled by the state server.
