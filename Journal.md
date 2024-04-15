@@ -1,3 +1,13 @@
+## 14-Apr-24
+1. Started researching ZeroMQ as a solution to providing communication channels between hub and server.
+1. One additional problem to solve is how the two services discover each other's IP addresses to that they can communicate.
+1. Researched ZeroMQ beacons, which looks like it would be a perfect solution, only then discovered that most Cloud Kubernetes providers don't allow IP broadcasts.
+1. Researched multicasting only to discover that many Cloud providers don't allow that either.
+1. Settled on DNS queries as a likely solution. On development machines, either /etc/hosts or docker-compose will provide name lookups, whereas on Kubernetes, the internal DNS server will provide them. There's an easy way to obtain a list of all the IP addresses associated with a service name, allowing one to many channels.
+
+## 13-Apr-24
+1. Refactored to separate the game hub from the game server. The code is now separated into two different executables, but they lack any way of communicating.
+
 ## 2-Apr-24
 
 ### Changes
