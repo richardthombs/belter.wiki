@@ -1,3 +1,13 @@
+## 16-Apr-24
+1. Was thinking about a cartography store. As you travel around the game world, your computer records the size and velocities of all the asteroids it encounters. That information could be sold to a store. Divide the world into grids and let people buy the latest data for a given grid. Data might be out of date. For example if asteroids have collided or been broken apart by a player which has not sold their map data to the store.
+1. Maybe this map data can be used for plotting hyperspace routes. If your data is out of date, there's a chance the plotted route will intersect with an unknow asteroid.
+1. Scouts could specialise in exploring and miners could buy the data. Maybe have separate layers for nav data and composition. Composition data requires a closer scan, would be of way more value to miners than basic nav data.
+1. Ship equipment could include different quality levels of composition analysis, allowing for a wider scan radius.
+1. A nice moonshot would be to have each players nav data independently simulated rather than relying on global state. Eg an asteroid which in reality has already been destroyed would continue to exist and move on a player's nav map until they visit the predicted location or buy updated data for the region.
+
+## 15-Apr-24
+1. Maybe a video on network object culling?
+
 ## 14-Apr-24
 1. Researched ZeroMQ as a solution to providing communication channels between hub and server.
 1. One additional problem to solve is how the two services discover each other's IP addresses to that they can communicate.
