@@ -1,3 +1,7 @@
+## 19-Apr-24
+1. Probes. Probes can be sent to a site where they will then send back nav and composition data to the player. 
+1. Claim markers. A claim marker could be attached to an asteroid, allowing it to be tracked and notifying the owner if somebody else starts mining it.
+
 ## 16-Apr-24
 1. Was thinking about a cartography store. As you travel around the game world, your computer records the size and velocities of all the asteroids it encounters. That information could be sold to a store. Divide the world into grids and let people buy the latest data for a given grid. Data might be out of date. For example if asteroids have collided or been broken apart by a player which has not sold their map data to the store.
 1. Maybe this map data can be used for plotting hyperspace routes. If your data is out of date, there's a chance the plotted route will intersect with an unknow asteroid.
