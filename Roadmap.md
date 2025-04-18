@@ -10,6 +10,7 @@ graph LR;
     I1[Infrastructure V1];
     I2[Infrastructure V2];
     I3[Infrastructure V3];
+    I4[Player login];
     I1 --> A1;
     A1 --> A2;
     I1 --> S1;
