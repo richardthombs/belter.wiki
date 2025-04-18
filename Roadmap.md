@@ -21,6 +21,8 @@ graph LR;
     S4 --> S5;
     I1 --> I2;
     I2 --> I3;
+    S1 --> I4;
+    I1 --> I4;
 ```
 
 # Milestones
