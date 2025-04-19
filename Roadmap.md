@@ -30,20 +30,19 @@ graph LR;
 ## A1 - Asteroid field
 - A field of asteroids of random shapes and sizes
 - Moving and rotating with a variety of speeds
+- Asteroids are 2D concave polygons with 12 points
 - Game server updates positions and rotations
-- Game server updates game clients with all positions (not just those visible)
+- Game server sends position updates to all game clients with all positions (not just those visible)
 - Game client renders asteroids at the specified locations and rotations
 - No collision detection
 
 ## A2 - Asteroid collision
 - Collision between asteroids - collision detection based on the asteroids' radius (circles overlapping)
-- Asteroids below a certain threshold will be fully destroyed on impact
 - Size & density give mass
 - Speed & mass give kinetic energy
-- KE determines how much mass will be vapourised, which in turn decreases the size of the asteroid
-- KE also increases the asteroid's "fracture energy" and when a threshold is reached, the rock will split into N pieces
-- TODO: How to calculate the post-impact velocities of all asteroids?
-- TODO: Will collision detection have to be disabled for these rocks for a small amount of time to allow them a chance to separate?
+- KE determines how much mass will be vaporised (removing mass from the asteroid and reducing its size)
+- If an asteroid loses all its mass it will be destroyed
+- KE also increases the asteroid's "fracture energy" and when a threshold is reached, the asteroid will split into N smaller pieces, the total mass equaling the original asteroid's mass.
 
 ## I1 - Infrastructure V1
 - Single dedicated game server
