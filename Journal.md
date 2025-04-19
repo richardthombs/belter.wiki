@@ -1,9 +1,11 @@
 This journal is a stream of unstructured thoughts to help me pick up on the project after the inevitable quiet periods when life gets in the way.
 
+# Belter v2
 ## 18-Apr-25
 1. Picking this up again after a long break.
 1. Quite interested in departing from simple shoot-the-asteroids gameplay into something a bit more sophisticated around mining & economy and ship upgrades. Eg, small ships are good at mining small asteroids. Mine asteroids, refine material, sell material or use it to construct hulls and components for a larger ship which is better at mining larger asteroids, etc etc.
 
+# Belter v1 (Abandoned)
 ## 19-Apr-24
 1. Probes. Probes can be sent to a site where they will then send back nav and composition data to the player. 
 1. Claim markers. A claim marker could be attached to an asteroid, allowing it to be tracked and notifying the owner if somebody else starts mining it.
