@@ -8,11 +8,15 @@ graph LR;
     I1[Infrastructure - Basic Connectivity];
     I2[Infrastructure - Network Object Culling];
     I3[Infrastructure - Decompose Game Server];
+    I4[Infrastructure - Multiple Game Service Instances];
+    I5[Infrastructure - Internal Traffic Optimisation];
     G1[Gameplay - Basic UI];
     G2[Gameplay - Mining];
     A1 --> A2;
     I1 --> I2;
     I2 --> I3;
+    I3 --> I4;
+    I4 --> I5;
     S1 --> S2;
     S2 --> S3;
     G1 --> G2;
@@ -69,6 +73,12 @@ graph LR;
   - Only part of the system exposed to game clients
   - Receives keypresses from game clients and sends them to the state service
   - Receives entity updates from the state service and sends them to the game clients
+
+## I4 - Infrastructure - Multiple Game Service Instances
+- Multiple instances of the game service
+
+## I5 - Infrastructure - Internal Network Optimisations
+- Optimise traffic between the game services and the entity service
 
 ## S1 - Ships - Movement
 - Ship created when client connects
