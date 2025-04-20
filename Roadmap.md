@@ -117,11 +117,29 @@ graph LR;
 # Stretch goals
 
 ## Asteroid complex composition
-- Asteroids can be composed of multiple materials, specified by volume. Eg 100m3 of iron, 500m3 of water
-- Each material has its own density: mass = density x volume
-- Mass of asteroid is sum of the masses of each material
-- When two asteroids combine, the mass of their materials are added together
+- Asteroids can be composed of multiple materials, specified by volume. Eg 100m3 of iron, 500m3 of ice.
+- Each material has its own density: mass = density x volume.
+- Initial materials: iron, ice
+- Mass of asteroid is sum of the masses of each material.
+- When two asteroids combine, the mass of their materials are added together.
 - When an asteroid breaks apart the materials will be randomly distributed between the pieces, so there is a chance that you might get a 100% iron asteroid breaking off from a 50/50 iron/water mixed asteroid.
+- During mining, when a chunk breaks off it will always be 100% pure.
+- The composition of the chunk is random based on the composition of the asteroid by volume. Eg a 100m3 of iron and 500m3 of ice means a 1/6 chance of getting an iron chunk and a 5/6 chance of getting an ice chunk.
+
+## Asteroid mining V1
+- Mining an asteroid causes small "chunks" to break off
+- Chunks will inherit the velocity of the original asteroid, with a very slight random element so that they start to drift away
+- Chunks do not collide with each other
+- Chunks do not collide with ships (maybe only particularly high-speed collisions)
+- Chunks can be retrieved by a ship by flying over it
+
+## Ship loadout V1
+- Hull size gives loadout points
+- Spend loadout points to enhance various ship properties
+  - Mining
+  - Cargo
+  - Power
+  - Engine / Retro / RCS
 
 ## Ship customisation V1
 - Colour
