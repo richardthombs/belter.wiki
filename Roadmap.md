@@ -8,13 +8,18 @@ graph LR;
     I1[Infrastructure - Basic Connectivity];
     I2[Infrastructure - Network Object Culling];
     I3[Infrastructure - Decompose Game Server];
+    G1[Gameplay - Basic UI];
+    G2[Gameplay - Mining];
     A1 --> A2;
     I1 --> I2;
     I2 --> I3;
     S1 --> S2;
     S2 --> S3;
+    G1 --> G2;
     I1 --> A1;
     I1 --> S1;
+    I1 --> G1;
+    S2 --> G2;
 ```
 
 # Milestones
@@ -86,11 +91,27 @@ graph LR;
 - The rest is transferred as damage to the ship
 - Once the ship's damage threshold is exceeded, the ship is destroyed
 
+## G1 - Gameplay - Basic UI
+- Player position, velocity & damage
+
+## G2 - Gameplay - Mining V1
+- When over an asteroid, player can press L to land
+- Once landed player can start drilling
+- Drilling causes chunks to break off
+- Each chunk reduces the size of the asteroid by the size of the chunk
+- Chunks are small - 1/2 the size of the ship
+- Chunks will inherit the velocity of the original asteroid, with a very slight random element so that they start to drift away
+- Chunks do not collide with each other or with asteroids
+- When a ship collides with a chunk, it picks it up
+- Each chunk is worth a point
+- Chunk total displayed on UI
+- Top 5 leaderboard added to UI
+
 ---
 
 # Stretch goals
 
-## Asteroid complex composition
+## Asteroid composition
 - Asteroids can be composed of multiple materials, specified by volume. Eg 100m3 of iron, 500m3 of ice.
 - Each material has its own density: mass = density x volume.
 - Initial materials: iron, ice
@@ -100,14 +121,7 @@ graph LR;
 - During mining, when a chunk breaks off it will always be 100% pure.
 - The composition of the chunk is random based on the composition of the asteroid by volume. Eg a 100m3 of iron and 500m3 of ice means a 1/6 chance of getting an iron chunk and a 5/6 chance of getting an ice chunk.
 
-## Asteroid mining V1
-- Mining an asteroid causes small "chunks" to break off
-- Chunks will inherit the velocity of the original asteroid, with a very slight random element so that they start to drift away
-- Chunks do not collide with each other
-- Chunks do not collide with ships (maybe only particularly high-speed collisions)
-- Chunks can be retrieved by a ship by flying over it
-
-## Ship loadout V1
+## Ship Loadouts
 - Hull size gives loadout points
 - Spend loadout points to enhance various ship properties
   - Mining
@@ -115,37 +129,15 @@ graph LR;
   - Power
   - Engine / Retro / RCS
 
-## Ship customisation V1
-- Colour
-- Pick between a few ship types (fast, agile, low DPS, small shield vs slow lumbering, high DPS, large shield?)
-- Parameterise ship characteristics
-  - Main / Retro / Rotational thruster power
-  - Bullet damage
-  - Shield capacity
-  - Energy radiators
+## Player Accounts
+- OAuth based
+- Player picks a nickname
 
-## Ship customisation V2
-- Earn credits for each asteroid split or destroyed
-- Spend credits on boosting ship stats
-  - Main / Retro / Rotational thruster power
-  - Bullet damage
-  - Shield capacity
-  - Energy radiators
-
-## Persistence V1
+## Persistence
 - Asteroid field persisted
-  - Position & velocity
-  - Rotation & rotational speed
-  - Fracture energy
-- Player information not persisted
-
-## Persistence V2
-- Player information persisted
-  - Ship position & velocity
-  - Ship rotation & rotational speed
-  - Ship customisation
+- Chunks
+- Player information
+  - Ship position, velocity & state
+    - What happens when you logout while landed and later the asteroid is destroyed?
+  - Score
   - Credit balance
-- Bullets persisted
-  - Position & velocity
-  - Damage
-  - Owner
