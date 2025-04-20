@@ -1,23 +1,25 @@
 ```mermaid
 graph LR;
-    A1[Asteroids T0 - Movement];
-    A2[Asteroids T1 - Collisions];
-    S1[Ships T0 - Movement];
-    S2[Ships T1 - Collisions];
-    I1[Infrastructure T0 - Basic Connectivity];
-    I2[Infrastructure T1 - Network Object Culling];
-    I3[Infrastructure T2 - Decompose Game Server];
+    A1[Asteroids - Movement];
+    A2[Asteroids - Collisions];
+    S1[Ships - Movement];
+    S2[Ships - Collisions];
+    S3[Ships - Damage];
+    I1[Infrastructure - Basic Connectivity];
+    I2[Infrastructure - Network Object Culling];
+    I3[Infrastructure - Decompose Game Server];
     A1 --> A2;
     I1 --> I2;
     I2 --> I3;
     S1 --> S2;
+    S2 --> S3;
     I1 --> A1;
     I1 --> S1;
 ```
 
 # Milestones
 
-## A1 - Asteroids T0 - Movement
+## A1 - Asteroids - Movement
 - A field of asteroids of random shapes and sizes
 - Moving with a variety of speeds
 - Asteroids are 2D concave polygons with 12 points
@@ -26,7 +28,7 @@ graph LR;
 - Game client renders asteroids at the specified locations
 - No collision detection
 
-## A2 - Asteroids T1 - Collisions
+## A2 - Asteroids - Collisions
 - Collision between asteroids
 - Collision detection based on the asteroids' radius (circles overlapping)
 - Add a density property
@@ -38,16 +40,16 @@ graph LR;
 - Each piece will be randomly sized and the total size will match the original asteroid's size
 - Each piece will inherit the density of the original asteroid
 
-## I1 - Infrastructure T0 - Basic Connectivity
+## I1 - Infrastructure - Basic Connectivity
 - Single dedicated game server
 - All game clients connect to it
 - Dumb broadcast of all entities to all clients
 - Clients send keypresses to game server
 
-## I2 - Infrastructure T1 - Network Object Culling
+## I2 - Infrastructure - Network Object Culling
 - Game server sends each client a customised set of entity updates based on the ship's position and the client's viewport size
 
-## I3 - Infrastructure T2 - Decompose Game Server
+## I3 - Infrastructure - Decompose Game Server
 - The game server is broken apart into separate networked components implemented as container instances.
 - This tier is all about getting the separation working.
 - Performance is likely to be worse because of all the data being sent back and forth between the services.
@@ -63,7 +65,7 @@ graph LR;
   - Receives keypresses from game clients and sends them to the state service
   - Receives entity updates from the state service and sends them to the game clients
 
-## S1 - Ships T0 - Movement
+## S1 - Ships - Movement
 - Ship created when client connects
 - Ship positioned randomly
 - Ship destroyed when player disconnects
@@ -73,11 +75,16 @@ graph LR;
 - Main engine thrust > retro thrust
 - Faster to use main engine to slow down, but you have to take into account the time it would take to rotate
 
-## S2 - Ships T1 - Collisions
+## S2 - Ships - Collisions
 - Colliding with asteroids
 - Colliding with ships
 - At low relative velocities no collision occurs and ships can pass through asteroids and other ships
 - At higher velocities the ship is destroyed
+
+## S3 - Ships - Ship Damage
+- During collisions, the kinetic energy of the impact is calculated
+- The rest is transferred as damage to the ship
+- Once the ship's damage threshold is exceeded, the ship is destroyed
 
 ---
 
