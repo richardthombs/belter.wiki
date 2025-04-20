@@ -1,33 +1,23 @@
 ```mermaid
 graph LR;
-    A1[Asteroid field T1];
-    A2[Asteroid collisions T1];
-    S1[Player ship];
-    S2[Ship controls];
-    S3[Projectile weapons];
-    S4[Ship collisions];
-    S5[Shields];
-    I1[Infrastructure T1];
-    I2[Infrastructure T2];
-    I3[Infrastructure T3];
-    I4[Player login];
-    I1 --> A1;
+    A1[Asteroids T0 - Movement];
+    A2[Asteroids T1 - Collisions];
+    S1[Ships T0 - Movement];
+    S2[Ships T1 - Collisions];
+    I1[Infrastructure T0 - Basic Connectivity];
+    I2[Infrastructure T1 - Network Object Culling];
+    I3[Infrastructure T2 - Decompose Game Server];
     A1 --> A2;
-    I1 --> S1;
-    S1 --> S2;
-    S2 --> S3;
-    S2 --> I2;
-    S3 --> S4;
-    S4 --> S5;
     I1 --> I2;
     I2 --> I3;
-    S1 --> I4;
-    I1 --> I4;
+    S1 --> S2;
+    I1 --> A1;
+    I1 --> S1;
 ```
 
 # Milestones
 
-## A1 - Asteroid field T1
+## A1 - Asteroids T0 - Movement
 - A field of asteroids of random shapes and sizes
 - Moving with a variety of speeds
 - Asteroids are 2D concave polygons with 12 points
@@ -36,7 +26,7 @@ graph LR;
 - Game client renders asteroids at the specified locations
 - No collision detection
 
-## A2 - Asteroid collisions T1
+## A2 - Asteroids T1 - Collisions
 - Collision between asteroids
 - Collision detection based on the asteroids' radius (circles overlapping)
 - Add a density property
@@ -48,17 +38,17 @@ graph LR;
 - Each piece will be randomly sized and the total size will match the original asteroid's size
 - Each piece will inherit the density of the original asteroid
 
-## I1 - Infrastructure T1
+## I1 - Infrastructure T0 - Basic Connectivity
 - Single dedicated game server
 - All game clients connect to it
 - Dumb broadcast of all entities to all clients
 - Clients send keypresses to game server
 
-## I2 - Infrastructure T2
+## I2 - Infrastructure T1 - Network Object Culling
 - Game server sends each client a customised set of entity updates based on the ship's position and the client's viewport size
 
-## I3 - Infrastructure T3
-- The game server is broken apart into separate, networked components implemented as container instances.
+## I3 - Infrastructure T2 - Decompose Game Server
+- The game server is broken apart into separate networked components implemented as container instances.
 - This tier is all about getting the separation working.
 - Performance is likely to be worse because of all the data being sent back and forth between the services.
 - Game service
@@ -73,45 +63,21 @@ graph LR;
   - Receives keypresses from game clients and sends them to the state service
   - Receives entity updates from the state service and sends them to the game clients
 
-## I4 - Player login
-- Some form of obtaining a user identity prior to launching the game client
-- In future this will allow the ship to be associated with the player and persisted across game sessions
-- For now it will be just a way of providing a unique yet persistent identifier for each game server connection
-
-## S1 - Player ship
-- Ship created when player connects
+## S1 - Ships T0 - Movement
+- Ship created when client connects
 - Ship positioned randomly
-- Ship associated with player connection
-- Ship destroyed after a delay when player disconnects
-
-## S2 - Ship controls
+- Ship destroyed when player disconnects
 - W & S for main engine and retros
 - A & D for rotational thrusters
-- No automatic deacceleration, must use thrusters (rotational too?)
-- Main engine thrust > retro thrust > rotational thrust
+- No automatic deceleration
+- Main engine thrust > retro thrust
 - Faster to use main engine to slow down, but you have to take into account the time it would take to rotate
 
-## S3 - Projectile weapons
-- Spacebar to fire
-- Bullets inherit velocity of ship
-- Bullet + Asteroid collision detection
-- Impacts build up some sort of "fracture energy" inside the asteroid
-- Once a fracture threshold has been reached, the asteroid will split into N pieces, each 1/Nth the size of the original
-
-## S4 - Ship collisions
-- Colliding with asteroid
-- Colliding with projectile
-- Both kinetic energy based
-
-## S5 - Shields
-- Shield can absorb a certain amount of kinetic energy
-- Energy must be radiated back to space over time
-- If shield threshold is exceeded, shield fails
-- Remaining kinetic energy damages ship
-
-## P1 - Physics T1
-- Collision detection between two polygons
-- Is point inside polygon?
+## S2 - Ships T1 - Collisions
+- Colliding with asteroids
+- Colliding with ships
+- At low relative velocities no collision occurs and ships can pass through asteroids and other ships
+- At higher velocities the ship is destroyed
 
 ---
 
