@@ -1,15 +1,15 @@
 ```mermaid
 graph LR;
-    A1[Asteroid field];
-    A2[Asteroid collisions];
+    A1[Asteroid field T1];
+    A2[Asteroid collisions T1];
     S1[Player ship];
     S2[Ship controls];
     S3[Projectile weapons];
     S4[Ship collisions];
     S5[Shields];
-    I1[Infrastructure V1];
-    I2[Infrastructure V2];
-    I3[Infrastructure V3];
+    I1[Infrastructure T1];
+    I2[Infrastructure T2];
+    I3[Infrastructure T3];
     I4[Player login];
     I1 --> A1;
     A1 --> A2;
@@ -27,50 +27,51 @@ graph LR;
 
 # Milestones
 
-## A1 - Asteroid field
+## A1 - Asteroid field T1
 - A field of asteroids of random shapes and sizes
-- Moving and rotating with a variety of speeds
+- Moving with a variety of speeds
 - Asteroids are 2D concave polygons with 12 points
-- Game server updates positions and rotations
-- Game server sends position updates to all game clients with all positions (not just those visible)
-- Game client renders asteroids at the specified locations and rotations
+- Game server updates positions
+- Game server sends the position of all asteroids to all game clients
+- Game client renders asteroids at the specified locations
 - No collision detection
 
-## A2 - Asteroid collision
-- Collision between asteroids - collision detection based on the asteroids' radius (circles overlapping)
-- Size & density give mass
-- Speed & mass give kinetic energy
-- KE determines how much mass will be vaporised (removing mass from the asteroid and reducing its size)
-- If an asteroid loses all its mass it will be destroyed
-- KE also increases the asteroid's "fracture energy" and when a threshold is reached, the asteroid will split into N smaller pieces, the total mass equaling the original asteroid's mass.
+## A2 - Asteroid collisions T1
+- Collision between asteroids
+- Collision detection based on the asteroids' radius (circles overlapping)
+- Add a density property
+- Size & density determines mass
+- Speed & mass determines kinetic energy
+- When two asteroids collide the kinetic energy of the collision increases their "fracture damage"
+- Add a fracture damage property
+- When an asteroid's fracture threshold is exceeded, it will be broken into 2-3 smaller pieces
+- Each piece will be randomly sized and the total size will match the original asteroid's size
+- Each piece will inherit the density of the original asteroid
 
-## I1 - Infrastructure V1
+## I1 - Infrastructure T1
 - Single dedicated game server
 - All game clients connect to it
 - Dumb broadcast of all entities to all clients
 - Clients send keypresses to game server
 
-## I2 - Infrastructure V2
-- Game client subscribes to entity updates for a given volume of space
-- As player moves through space the game client updates the subscription
-- Server update contains entities within that volume only
-- Not technically a stream as each update is a full dump of the entities in the region rather than those which have changed since the last update
+## I2 - Infrastructure T2
+- Game server sends each client a customised set of entity updates based on the ship's position and the client's viewport size
 
-## I3 - Infrastructure V3
-- The dedicated game server is broken apart into separate, networked components implemented as container instances
+## I3 - Infrastructure T3
+- The game server is broken apart into separate, networked components implemented as container instances.
+- This tier is all about getting the separation working.
+- Performance is likely to be worse because of all the data being sent back and forth between the services.
 - Game service
-  - Implements the game rules for a given volume of space (initially all space as there will only be 1 instance)
-  - As entity state is updated, sends those updates to the State service
-  - Subscribes to updates for the volume of space it is responsible for (plus some overlap so collision detection works at the edges?)
-  - THINK: This would mean a constant stream of updates between GS and SS even though the GS technically knows everything about the entities already
+  - Implements the game rules and physics
+  - Receives current entity state from the state service
+  - Sends updated entities back to the state service
 - State service
-  - Receives updates from game servers
-  - Responsible for tracking entity subscriptions and sending updates as appropriate
-  - Ultimately will be responsible for persisting data, but not at T0
+  - Receives entity updates from game service
+  - Receives player keypress information from proxy service
 - Proxy service
-  - Responsible for communicating with game clients
-  - Proxies keypresses and sends them to the appropriate game service
-  - Proxies entity subscriptions between the game client and the state service
+  - Only part of the system exposed to game clients
+  - Receives keypresses from game clients and sends them to the state service
+  - Receives entity updates from the state service and sends them to the game clients
 
 ## I4 - Player login
 - Some form of obtaining a user identity prior to launching the game client
@@ -108,7 +109,7 @@ graph LR;
 - If shield threshold is exceeded, shield fails
 - Remaining kinetic energy damages ship
 
-## P1 - Physics V1
+## P1 - Physics T1
 - Collision detection between two polygons
 - Is point inside polygon?
 
