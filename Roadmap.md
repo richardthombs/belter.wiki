@@ -54,7 +54,6 @@ graph LR;
 - All game clients connect to it
 - Dumb broadcast of all entities to all clients
 - Clients send keypresses to game server
-- Each connected client creates a basic "player"
 
 ## I2 - Infrastructure - Network Object Culling
 - Game server sends each client a customised set of entity updates based on the ship's position and the client's viewport size
