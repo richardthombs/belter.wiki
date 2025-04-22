@@ -5,7 +5,7 @@ graph LR;
     S1[Ships - Movement];
     S2[Ships - Collisions];
     S3[Ships - Damage];
-    I1[Infrastructure - Basic Connectivity];
+    I1[Infrastructure - Basic Connectivity]; style A1 fill:green
     I2[Infrastructure - Network Object Culling];
     I3[Infrastructure - Decompose Game Server];
     I4[Infrastructure - Multiple Game Service Instances];
@@ -49,7 +49,7 @@ graph LR;
 - Each piece will be randomly sized and the total size will match the original asteroid's size
 - Each piece will inherit the density of the original asteroid
 
-## I1 - Infrastructure - Basic Connectivity
+## I1 - Infrastructure - Basic Connectivity ️✅
 - Single dedicated game server
 - All game clients connect to it
 - Dumb broadcast of all entities to all clients
