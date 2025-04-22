@@ -1,6 +1,6 @@
 ```mermaid
 graph LR;
-    A1[Asteroids - Movement];
+    A1[Asteroids - Movement]; style A1 fill:green
     A2[Asteroids - Collisions];
     S1[Ships - Movement];
     S2[Ships - Collisions];
@@ -28,7 +28,7 @@ graph LR;
 
 # Milestones
 
-## A1 - Asteroids - Movement
+## A1 - Asteroids - Movement ️✅
 - A field of asteroids of random shapes and sizes
 - Moving with a variety of speeds
 - Asteroids are 2D concave polygons with 12 points
@@ -54,6 +54,7 @@ graph LR;
 - All game clients connect to it
 - Dumb broadcast of all entities to all clients
 - Clients send keypresses to game server
+- Each connected client creates a basic "player"
 
 ## I2 - Infrastructure - Network Object Culling
 - Game server sends each client a customised set of entity updates based on the ship's position and the client's viewport size
