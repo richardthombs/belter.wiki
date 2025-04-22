@@ -5,7 +5,7 @@ graph LR;
     S1[Ships - Movement];
     S2[Ships - Collisions];
     S3[Ships - Damage];
-    I1[Infrastructure - Basic Connectivity]; style A1 fill:green
+    I1[Infrastructure - Basic Connectivity]; style I1 fill:green
     I2[Infrastructure - Network Object Culling];
     I3[Infrastructure - Decompose Game Server];
     I4[Infrastructure - Multiple Game Service Instances];
