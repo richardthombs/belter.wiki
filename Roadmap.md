@@ -14,6 +14,7 @@ graph LR;
     G1[Gameplay - Basic UI];
     G2[Gameplay - Mining];
     A1 --> A2;
+    A2 --> A3;
     I1 --> I2;
     I2 --> I3;
     I3 --> I4;
@@ -38,7 +39,7 @@ graph LR;
 - Game client renders asteroids at the specified locations
 - No collision detection
 
-## A2 - Asteroids - Collisions
+## A2 - Asteroids - Collisions ️✅
 - Semi-elastic collisions between asteroids
 - Collision detection based on the asteroids' radius (circles overlapping)
 - Add a density property
