@@ -83,8 +83,12 @@ graph LR;
 ## I4 - Infrastructure - Multiple Game Service Instances
 - Multiple instances of the game service
 
-## I5 - Infrastructure - Internal Network Optimisations
+## I5 - Infrastructure - Internal Bandwidth Optimisations
 - Optimise traffic between the game services and the entity service
+
+## I6 - Infrastructure - Client Bandwidth Optimisations
+- Optimise traffic between the game servers and the clients
+  - Only send asteroid shapes when they change or when they are created
 
 ## S1 - Ships - Movement
 - Ship created when client connects
