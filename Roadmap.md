@@ -1,7 +1,8 @@
 ```mermaid
 graph LR;
     A1[Asteroids - Movement]; style A1 fill:green
-    A2[Asteroids - Collisions];
+    A2[Asteroids - Collisions]; style A2 fill:green
+    A3[Asteroids - Fracturing];
     S1[Ships - Movement];
     S2[Ships - Collisions];
     S3[Ships - Damage];
@@ -38,13 +39,17 @@ graph LR;
 - No collision detection
 
 ## A2 - Asteroids - Collisions
-- Collision between asteroids
+- Semi-elastic collisions between asteroids
 - Collision detection based on the asteroids' radius (circles overlapping)
 - Add a density property
 - Size & density determines mass
 - Speed & mass determines kinetic energy
-- When two asteroids collide the kinetic energy of the collision increases their "fracture damage"
+- Each asteroid shrinks in proportion to the kinetic energy of the collision
+- If an asteroid's size becomes zero or less it is destroyed
+
+## A3 - Asteroids - Fracturing
 - Add a fracture damage property
+- When two asteroids collide the kinetic energy of the collision increases their "fracture damage"
 - When an asteroid's fracture threshold is exceeded, it will be broken into 2-3 smaller pieces
 - Each piece will be randomly sized and the total size will match the original asteroid's size
 - Each piece will inherit the density of the original asteroid
