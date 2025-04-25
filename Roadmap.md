@@ -3,6 +3,7 @@ graph LR;
     A1[Asteroids - Movement]; style A1 fill:green
     A2[Asteroids - Collisions]; style A2 fill:green
     A3[Asteroids - Fracturing];
+    A4[Asteroids - Chunks];
     S1[Ships - Movement];
     S2[Ships - Collisions];
     S3[Ships - Damage];
@@ -16,6 +17,8 @@ graph LR;
     G2[Gameplay - Mining];
     A1 --> A2;
     A2 --> A3;
+    A2 --> A4;
+    A4 --> G2;
     I1 --> I2;
     I1 --> I3;
     I1 --> I5;
@@ -56,6 +59,11 @@ graph LR;
 - When an asteroid's fracture threshold is exceeded, it will be broken into 2-3 smaller pieces
 - Each piece will be randomly sized and the total size will match the original asteroid's size
 - Each piece will inherit the density of the original asteroid
+
+## A4 - Asteroids - Chunks
+- Chunks are small asteroids which never collide with each other or with asteroids
+- When an asteroid shrinks during a collision the lost mass is used to create N asteroid chunks
+- They will have an initial velocity based on the post-collision velocity of asteroid which spawned them, with a small random adjustment
 
 ## I1 - Infrastructure - Basic Connectivity ️✅
 - Single dedicated game server
