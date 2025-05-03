@@ -1,43 +1,40 @@
 ```mermaid
 graph LR;
-
-A1[Asteroids - Movement];
-A2[Asteroids - Collisions];
-A3[Asteroids - Fracturing];
-A4[Asteroids - Chunks];
-S1[Ships - Movement];
-S2[Ships - Collisions];
-S3[Ships - Damage];
-I1[Infrastructure - Basic Connectivity];
-I2[Infrastructure - Network Object Culling];
-I3[Infrastructure - Decompose Game Server];
-I4[Infrastructure - Multiple Game Service Instances];
-I5[Infrastructure - Internal Bandwidth Optimisation];
-I6[Infrastructure - Client Bandwidth Optimisation];
-G1[Gameplay - Basic UI];
-G2[Gameplay - Mining];
-
-A1 --> A2;
-A2 --> A3;
-A2 --> A4;
-A4 --> G2;
-I1 --> I2;
-I1 --> I3;
-I1 --> I5;
-I1 --> I6;
-I3 --> I4;
-S1 --> S2;
-S2 --> S3;
-G1 --> G2;
-I1 --> A1;
-I1 --> S1;
-I1 --> G1;
-S2 --> G2;
-
-style A1 fill:green;
-style A2 fill:green;
-style I1 fill:green;
-style S1 fill:green;
+    A1[Asteroids - Movement];
+    A2[Asteroids - Collisions];
+    A3[Asteroids - Fracturing];
+    A4[Asteroids - Chunks];
+    S1[Ships - Movement];
+    S2[Ships - Collisions];
+    S3[Ships - Damage];
+    I1[Infrastructure - Basic Connectivity];
+    I2[Infrastructure - Network Object Culling];
+    I3[Infrastructure - Decompose Game Server];
+    I4[Infrastructure - Multiple Game Service Instances];
+    I5[Infrastructure - Internal Bandwidth Optimisation];
+    I6[Infrastructure - Client Bandwidth Optimisation];
+    G1[Gameplay - Basic UI];
+    G2[Gameplay - Mining];
+    A1 --> A2;
+    A2 --> A3;
+    A2 --> A4;
+    A4 --> G2;
+    I1 --> I2;
+    I1 --> I3;
+    I1 --> I5;
+    I1 --> I6;
+    I3 --> I4;
+    S1 --> S2;
+    S2 --> S3;
+    G1 --> G2;
+    I1 --> A1;
+    I1 --> S1;
+    I1 --> G1;
+    S2 --> G2;
+    style A1 fill:green;
+    style A2 fill:green;
+    style I1 fill:green;
+    style S1 fill:green;
 ```
 
 # Milestones
