@@ -104,7 +104,7 @@ graph LR;
 - Optimise traffic between the game servers and the clients
   - Only send asteroid shapes when they change or when they are created
 
-## S1 - Ships - Movement
+## S1 - Ships - Movement ️✅
 - Ship created when client connects
 - Ship positioned randomly
 - Ship destroyed when player disconnects
