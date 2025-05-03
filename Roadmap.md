@@ -102,7 +102,8 @@ graph LR;
 
 ## I6 - Infrastructure - Client Bandwidth Optimisations
 - Optimise traffic between the game servers and the clients
-  - Only send asteroid shapes when they change or when they are created
+  - Don't send asteroid shapes with every update
+  - Don't send ship shapes with every update
 
 ## S1 - Ships - Movement ️✅
 - Ship created when client connects
